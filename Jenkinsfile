@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "dockerhub_username/python-cicd-app"
+        IMAGE_NAME = chaitanya0312/python-cicd-project"
     }
 
     stages {
