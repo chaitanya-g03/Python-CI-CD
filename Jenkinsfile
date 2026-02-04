@@ -7,7 +7,7 @@ pipeline {
 
     stages {
 
-        stage('Clone Code') {
+        stage('Checkout Code') {
             steps {
                 git branch: 'main',
                 url: 'https://github.com/chaitanya-g03/Python-CI-CD.git'
@@ -20,7 +20,13 @@ pipeline {
             }
         }
 
-        stage('Run Container') {
+        stage('Push Image to Docker Hub') {
+            steps {
+                sh 'docker push $IMAGE_NAME'
+            }
+        }
+
+        stage('Deploy Container') {
             steps {
                 sh '''
                 docker stop python-app || true
@@ -31,3 +37,4 @@ pipeline {
         }
     }
 }
+
