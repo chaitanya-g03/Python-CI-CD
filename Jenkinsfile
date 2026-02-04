@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = chaitanya0312/python-cicd-project"
+        IMAGE_NAME = "chaitanya0312/python-cicd-project"
     }
 
     stages {
